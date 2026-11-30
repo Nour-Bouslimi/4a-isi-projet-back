@@ -22,7 +22,7 @@ def produit_ou_404(session, produit_id: int) -> Produit:
 def lister_produits(session: SessionDep, disponibles_seulement: bool = False):
     requete = select(Produit)
     if disponibles_seulement:
-        requete = requete.where(Produit.disponible == True)  # noqa: E712
+        requete = requete.where(Produit.disponible == True) 
     return session.exec(requete).all()
 
 

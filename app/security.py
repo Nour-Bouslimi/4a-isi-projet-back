@@ -44,5 +44,5 @@ def decoder_token(token: str) -> int | None:
         contenu = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         return int(contenu["sub"])
     except (jwt.InvalidTokenError, KeyError, ValueError):
-        # si le token falsifié, expiré, ou mal formé on retourne ca
+        # si le token falsifié, expiré, ou mal formé on retourne none
         return None

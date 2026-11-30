@@ -67,7 +67,8 @@ class Menu(SQLModel, table=True):
 
     produits: list[Produit] = Relationship(back_populates="menus", link_model=MenuProduit)
 
-
+#cette classe fermetureBase est utilisée pour la création et la mise à jour d'une fermeture, sans id. 
+# La classe Fermeture hérite de FermetureBase et ajoute l'id et la table.
 class FermetureBase(SQLModel):
     """Champs d'une fermeture, SANS id : sert aussi de données d'entrée de l'API."""
     date_fermeture: date = Field(unique=True)
@@ -91,7 +92,7 @@ class Commande(SQLModel, table=True):
     utilisateur: Utilisateur = Relationship(back_populates="commandes")
     lignes: list["LigneCommande"] = Relationship(back_populates="commande", cascade_delete=True)
 
-
+#la classe LigneCommande représente une ligne d'une commande, qui peut être soit un produit, soit un menu.
 class LigneCommande(SQLModel, table=True):
     __tablename__ = "ligne_commande"
 

@@ -2,7 +2,7 @@
 
 Produit et Fermeture n'ont rien de sensible : les routes utilisent directement
 ProduitBase / FermetureBase (entrée) et Produit / Fermeture (réponse) de models.py.
-Ce fichier ne contient que les cas où une classe séparée est nécessaire.
+Ce fichier ne contient que les cas ou une classe séparée est nécessaire.
 """
 from datetime import date, datetime
 from typing import Optional
@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.models import Produit, Role, Statut
 
 
-# ---------- Utilisateurs : ne jamais exposer le mot de passe ni laisser choisir le rôle ----------
+# Utilisateurs : ne jamais exposer le mot de passe ni laisser choisir le rôle 
 
 class Inscription(BaseModel):
     """Le front envoie seulement le nom : le mot de passe est généré et le rôle forcé à standard."""

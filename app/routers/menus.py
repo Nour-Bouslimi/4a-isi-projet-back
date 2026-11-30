@@ -22,7 +22,7 @@ def menu_ou_404(session, menu_id: int) -> Menu:
 def menu_disponible(menu: Menu, jour: date) -> bool:
     """Un menu est disponible un jour donné si ce jour est dans [date_debut, date_fin].
     Une date vide = pas de limite de ce côté (deux dates vides = menu permanent).
-    Réutilisée par les commandes (étape 8.6)."""
+    Réutilisée par les commandes ."""
     if menu.date_debut and jour < menu.date_debut:
         return False
     if menu.date_fin and jour > menu.date_fin:
@@ -32,7 +32,7 @@ def menu_disponible(menu: Menu, jour: date) -> bool:
 
 #public
 
-@router.get("", response_model=list[MenuReponse], summary="Lister les menus (filtre optionnel par jour)")
+@router.get("", response_model=list[MenuReponse], summary="Lister les menus ")
 def lister_menus(session: SessionDep, jour: Optional[date] = None):
     menus = session.exec(select(Menu)).all()
     if jour:
